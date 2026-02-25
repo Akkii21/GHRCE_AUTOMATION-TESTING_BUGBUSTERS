@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 \# Selenium Cucumber POM Framework
 
 
@@ -60,3 +61,6 @@ Automation framework built using:
 
 Akki Meshram
 
+=======
+# GHRCE_AUTOMATION-TESTING_BUGBUSTERS
+>>>>>>> 89bedcb8f6be2991b6823151233d790768aa9ce6

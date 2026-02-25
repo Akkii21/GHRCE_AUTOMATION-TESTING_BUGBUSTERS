@@ -1,43 +1,29 @@
-package AbstractComponents;
+package abstractComponents;
 
 import java.time.Duration;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-//import PageObject.CartPage;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public class AbstractComponent {
-	WebDriver driver;
-	public AbstractComponent(WebDriver driver) {
-		this.driver = driver;
-	}
 
-	public void waitForElementToAppear(By findBy) {
-		
-	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-	wait.until(ExpectedConditions.visibilityOfElementLocated(findBy));
-	}
-	
-	public void waitForElementToDisappear(By findBy) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(findBy));
-	}
-	
-	public WebElement waitForElementToBeClickable(By findBy) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-		return wait.until(ExpectedConditions.elementToBeClickable(findBy));
-	}
-	  By cartHeader = By.cssSelector("[routerlink*='cart']");
-	  By spinner = By.cssSelector(".ngx-spinner-overlay");
+    WebDriver driver;
+    public WebDriverWait wait;
 
-	  public void goToCartPage() {
-		  WebElement cartBtn = waitForElementToBeClickable(cartHeader);
-		  waitForElementToDisappear(spinner);
-	      cartBtn.click();
-	  }
+    public AbstractComponent(WebDriver driver) {
+        this.driver = driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    public void waitForElementToAppear(By locator) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    public void waitForElementToBeClickable(By locator) {
+        wait.until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    // 🔥 Safe wait for React DOM refresh
+    public void waitForProductsToLoad(By locator) {
+        wait.until(driver -> driver.findElements(locator).size() > 0);
+    }
 }
-

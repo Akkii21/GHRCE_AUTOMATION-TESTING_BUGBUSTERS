@@ -1,5 +1,7 @@
-/target/
-/test-output/
-/bin/
-*.class
+bin/
+target/
+.settings/
+.metadata/
+.classpath
+.project
 *.log
